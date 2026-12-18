@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Megthiran Intern Companion App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #171b35;
+            color: white;
+            padding: 25px 18px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #8e9cff;
+        }
+
+        .subtitle {
+            color: #a9aec7;
+            font-size: 12px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar h4 {
+            color: #858ba9;
+            font-size: 11px;
+            margin: 20px 10px 12px;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #c4c8df;
+            padding: 13px;
+            text-align: left;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: #343b68;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px #00000008;
+        }
+
+        .topbar h2 {
+            font-size: 21px;
+        }
+
+        .user {
+            background: #e8ebff;
+            color: #343d9c;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #4c54bd, #818cf8);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e4e7ff;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .stat .number {
+            font-size: 29px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat p {
+            color: #777d91;
+            font-size: 13px;
+        }
+
+        .stat-icon {
+            font-size: 24px;
+        }
+
+        .panel {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .panel h3 {
+            margin-bottom: 18px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .task {
+            border: 1px solid #eceef5;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .task h4 {
+            margin-bottom: 6px;
+        }
+
+        .task p {
+            font-size: 13px;
+            color: #777d91;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .completed {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .pending {
+            background: #fff2d5;
+            color: #b7791f;
+        }
+
+        .progress {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .btn {
+            border: none;
+            background: #555fce;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            background: #3943a8;
+        }
+
+        .btn-secondary {
+            background: #edf0ff;
+            color: #424bb0;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfe2ed;
+            border-radius: 8px;
+            margin: 8px 0 14px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #626bd6;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-box {
+            max-width: 550px;
+        }
+
+        .item {
+            border-left: 4px solid #6872dc;
+            background: #f8f9ff;
+            padding: 17px;
+            margin-bottom: 13px;
+            border-radius: 7px;
+        }
+
+        .item h4 {
+            margin-bottom: 8px;
+        }
+
+        .item p {
+            font-size: 13px;
+            color: #646b80;
+            line-height: 1.6;
+        }
+
+        .empty {
+            color: #888;
+            padding: 15px 0;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            padding: 20px;
+        }
+
+        @media(max-width: 1000px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                left: -260px;
+                z-index: 10;
+                transition: 0.3s;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .topbar {
+                padding: 15px;
+            }
+
+            .content {
+                padding: 17px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat {
+                padding: 15px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .task {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">Megthiran<span>.</span></div>
+            <div class="subtitle">INTERN COMPANION APP</div>
+
+            <h4>MAIN MENU</h4>
+
+            <button class="nav-btn active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+            <button class="nav-btn" onclick="showPage('tasks',this)">📋 My Tasks</button>
+            <button class="nav-btn" onclick="showPage('requirements',this)">📚 Project Requirements</button>
+            <button class="nav-btn" onclick="showPage('deadlines',this)">📅 Deadlines</button>
+
+            <h4>COMMUNICATION</h4>
+
+            <button class="nav-btn" onclick="showPage('announcements',this)">📢 Announcements</button>
+            <button class="nav-btn" onclick="showPage('mentor',this)">👨‍🏫 Mentor Updates</button>
+
+            <h4>TRACKING</h4>
+
+            <button class="nav-btn" onclick="showPage('submissions',this)">📤 Submissions</button>
+            <button class="nav-btn" onclick="showPage('profile',this)">👤 My Profile</button>
+
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+
+            <header class="topbar">
+                <div style="display:flex;align-items:center;gap:12px">
+                    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="user">👤 Intern</div>
+            </header>
+
+            <div class="content">
+
+                <!-- DASHBOARD -->
+                <section id="dashboard" class="section active">
+
+                    <div class="welcome">
+                        <h1>Welcome to Megthiran Intern Companion! 👋</h1>
+                        <p>Manage your internship tasks, deadlines, projects and mentor updates in one place.</p>
+                    </div>
+
+                    <div class="grid">
+                        <div class="stat">
+                            <div class="stat-icon">📋</div>
+                            <div class="number" id="totalTasks">6</div>
+                            <p>Total Tasks</p>
+                        </div>
+
+                        <div class="stat">
+                            <div class="stat-icon">✅</div>
+                            <div class="number" id="completedTasks">2</div>
+                            <p>Completed Tasks</p>
+                        </div>
+
+                        <div class="stat">
+                            <div class="stat-icon">⏳</div>
+                            <div class="number" id="pendingTasks">3</div>
+                            <p>Pending Tasks</p>
+                        </div>
+
+                        <div class="stat">
+                            <div class="stat-icon">📤</div>
+                            <div class="number" id="submittedTasks">1</div>
+                            <p>Submissions</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>📌 Recent Tasks</h3>
+                        <div id="recentTasks"></div>
+                        <button class="btn" onclick="showPage('tasks')">View All Tasks →</button>
+                    </div>
+
+                    <div class="panel">
+                        <h3>📢 Latest Announcement</h3>
+                        <div id="latestAnnouncement"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>📅 Upcoming Deadlines</h3>
+                        <div id="upcomingDeadlines"></div>
+                    </div>
+
+                </section>
+
+                <!-- TASKS -->
+                <section id="tasks" class="section">
+
+                    <div class="panel">
+                        <h3>📋 My Internship Tasks</h3>
+                        <p style="color:#777;font-size:13px;margin-bottom:15px">
+                            Manage your assigned internship activities.
+                        </p>
+
+                        <div id="taskList"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>➕ Add New Task</h3>
+
+                        <div class="form-box">
+                            <label>Task Name</label>
+                            <input id="newTask" placeholder="Enter task name">
+
+                            <label>Description</label>
+                            <textarea id="taskDescription" rows="3" placeholder="Enter task description"></textarea>
+
+                            <label>Deadline</label>
+                            <input type="date" id="taskDate">
+
+                            <button class="btn" onclick="addTask()">Add Task</button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- REQUIREMENTS -->
+                <section id="requirements" class="section">
+
+                    <div class="panel">
+                        <h3>📚 Project Requirements</h3>
+
+                        <div class="item">
+                            <h4>Task 1: App Architecture</h4>
+                            <p>Design and implement a modern cross-platform app architecture with reusable components.
+                                Expected result: Functional multi-screen app.</p>
+                        </div>
+
+                        <div class="item">
+                            <h4>Task 2: User Authentication</h4>
+                            <p>Build onboarding, authentication and role-based user flows. Expected result: Complete
+                                user access flow.</p>
+                        </div>
+
+                        <div class="item">
+                            <h4>Task 3: Interactive Modules</h4>
+                            <p>Implement state management with forms, validation and dynamic data. Expected result:
+                                Interactive app module.</p>
+                        </div>
+
+                        <div class="item">
+                            <h4>Task 4: REST API Integration</h4>
+                            <p>Integrate REST APIs and handle loading, errors and real-time data updates. Expected
+                                result: API-connected mobile app.</p>
+                        </div>
+
+                        <div class="item">
+                            <h4>Task 5: Offline Functionality</h4>
+                            <p>Implement offline-first storage, notifications and background data synchronization.
+                                Expected result: Resilient mobile experience.</p>
+                        </div>
+
+                        <div class="item">
+                            <h4>Task 6: AI and Production Release</h4>
+                            <p>Integrate an AI-powered feature, perform testing and prepare a production release build.
+                                Expected result: Release-ready mobile application.</p>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- DEADLINES -->
+                <section id="deadlines" class="section">
+
+                    <div class="panel">
+                        <h3>📅 Internship Deadlines</h3>
+                        <div id="deadlineList"></div>
+                    </div>
+
+                </section>
+
+                <!-- ANNOUNCEMENTS -->
+                <section id="announcements" class="section">
+
+                    <div class="panel">
+                        <h3>📢 Internship Announcements</h3>
+                        <div id="announcementList"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>➕ Add Announcement</h3>
+                        <div class="form-box">
+                            <label>Announcement Title</label>
+                            <input id="announcementTitle" placeholder="Enter title">
+
+                            <label>Message</label>
+                            <textarea id="announcementMessage" rows="3" placeholder="Enter announcement"></textarea>
+
+                            <button class="btn" onclick="addAnnouncement()">Publish Announcement</button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- MENTOR -->
+                <section id="mentor" class="section">
+
+                    <div class="panel">
+                        <h3>👨‍🏫 Mentor Updates</h3>
+
+                        <div class="item">
+                            <h4>Welcome Message</h4>
+                            <p>Welcome to your internship! Stay consistent, complete your tasks on time and communicate
+                                whenever you need assistance.</p>
+                            <small>Mentor | General Update</small>
+                        </div>
+
+                        <div class="item">
+                            <h4>Project Development</h4>
+                            <p>Focus on writing clean code and implementing reusable components in your application.</p>
+                            <small>Mentor | Development Guidance</small>
+                        </div>
+
+                        <div class="item">
+                            <h4>Submission Reminder</h4>
+                            <p>Make sure you test your application before submitting your completed work.</p>
+                            <small>Mentor | Reminder</small>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- SUBMISSIONS -->
+                <section id="submissions" class="section">
+
+                    <div class="panel">
+                        <h3>📤 Task Submission Tracker</h3>
+                        <div id="submissionList"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>➕ Submit Task</h3>
+
+                        <div class="form-box">
+                            <label>Select Task</label>
+                            <select id="submissionTask"></select>
+
+                            <label>Submission Link</label>
+                            <input id="submissionLink" placeholder="Paste GitHub or project link">
+
+                            <label>Comments</label>
+                            <textarea id="submissionComment" rows="3" placeholder="Enter submission details"></textarea>
+
+                            <button class="btn" onclick="submitTask()">Submit Task</button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- PROFILE -->
+                <section id="profile" class="section">
+
+                    <div class="panel">
+                        <h3>👤 Intern Profile</h3>
+
+                        <div class="form-box">
+                            <label>Intern Name</label>
+                            <input id="profileName" value="Intern Student">
+
+                            <label>Email Address</label>
+                            <input id="profileEmail" type="email" value="intern@example.com">
+
+                            <label>Project Name</label>
+                            <input value="Megthiran Intern Companion App" disabled>
+
+                            <label>Domain</label>
+                            <input value="App Development" disabled>
+
+                            <label>Internship Role</label>
+                            <input value="Mobile App Developer" disabled>
+
+                            <button class="btn" onclick="saveProfile()">Save Profile</button>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer>
+                © 2026 Megthiran Intern Companion App | All Rights Reserved
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+
+        // INITIAL APPLICATION DATA
+
+        let tasks = [
+            { id: 1, name: "Design App Architecture", description: "Create reusable components and application structure.", date: "2026-12-18", status: "Completed" },
+            { id: 2, name: "Build Authentication", description: "Create onboarding and user login functionality.", date: "2026-12-20", status: "Completed" },
+            { id: 3, name: "Interactive App Module", description: "Implement forms, validation and state management.", date: "2026-12-22", status: "In Progress" },
+            { id: 4, name: "REST API Integration", description: "Connect APIs and manage application data.", date: "2026-12-24", status: "Pending" },
+            { id: 5, name: "Offline Storage", description: "Implement local storage and synchronization.", date: "2026-12-27", status: "Pending" },
+            { id: 6, name: "AI and Production Release", description: "Integrate AI, test and prepare release build.", date: "2026-12-30", status: "Pending" }
+        ];
+
+        let announcements = [
+            {
+                title: "Internship Welcome",
+                message: "Welcome to Megthiran Internship. Complete all assigned activities on time."
+            },
+            {
+                title: "Project Development",
+                message: "Keep your application updated and test all functionalities regularly."
+            },
+            {
+                title: "Submission Reminder",
+                message: "Submit your completed tasks with the required project documentation."
+            }
+        ];
+
+        let submissions = [
+            {
+                task: "Design App Architecture",
+                link: "Demo submission",
+                comment: "Initial application structure completed.",
+                status: "Submitted"
+            }
+        ];
+
+        // NAVIGATION
+
+        function showPage(page, button) {
+            document.querySelectorAll(".section").forEach(section => {
+                section.classList.remove("active");
+            });
+
+            document.getElementById(page).classList.add("active");
+
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            if (button) {
+                button.classList.add("active");
+            } else {
+                document.querySelectorAll(".nav-btn").forEach(btn => {
+                    if (btn.getAttribute("onclick").includes("'" + page + "'")) {
+                        btn.classList.add("active");
+                    }
+                });
+            }
+
+            const titles = {
+                dashboard: "Dashboard",
+                tasks: "My Tasks",
+                requirements: "Project Requirements",
+                deadlines: "Deadlines",
+                announcements: "Announcements",
+                mentor: "Mentor Updates",
+                submissions: "Submissions",
+                profile: "My Profile"
+            };
+
+            document.getElementById("pageTitle").innerText = titles[page];
+
+            document.getElementById("sidebar").classList.remove("open");
+
+            renderAll();
+        }
+
+        function toggleMenu() {
+            document.getElementById("sidebar").classList.toggle("open");
+        }
+
+        // TASK FUNCTIONS
+
+        function addTask() {
+            let name = document.getElementById("newTask").value.trim();
+            let description = document.getElementById("taskDescription").value.trim();
+            let date = document.getElementById("taskDate").value;
+
+            if (!name || !description || !date) {
+                alert("Please fill all task details.");
+                return;
+            }
+
+            tasks.push({
+                id: Date.now(),
+                name: name,
+                description: description,
+                date: date,
+                status: "Pending"
+            });
+
+            document.getElementById("newTask").value = "";
+            document.getElementById("taskDescription").value = "";
+            document.getElementById("taskDate").value = "";
+
+            saveData();
+            renderAll();
+
+            alert("New task added successfully!");
+        }
+
+        function updateTask(id) {
+            const task = tasks.find(t => t.id === id);
+
+            if (!task) return;
+
+            if (task.status === "Pending") {
+                task.status = "In Progress";
+            } else if (task.status === "In Progress") {
+                task.status = "Completed";
+            } else {
+                task.status = "Pending";
+            }
+
+            saveData();
+            renderAll();
+        }
+
+        function deleteTask(id) {
+            if (confirm("Do you want to delete this task?")) {
+                tasks = tasks.filter(t => t.id !== id);
+                saveData();
+                renderAll();
+            }
+        }
+
+        function getStatusClass(status) {
+            if (status === "Completed" || status === "Submitted") return "completed";
+            if (status === "In Progress" || status === "Under Review") return "progress";
+            return "pending";
+        }
+
+        function taskHTML(task) {
+            return `
+        <div class="task">
+            <div>
+                <h4>${escapeHTML(task.name)}</h4>
+                <p>${escapeHTML(task.description)}</p>
+                <p>📅 Deadline: ${escapeHTML(task.date)}</p>
+            </div>
+            <div>
+                <span class="status ${getStatusClass(task.status)}">${escapeHTML(task.status)}</span>
+                <br>
+                <button class="btn btn-secondary" onclick="updateTask(${task.id})">Update</button>
+                <button class="btn btn-danger" onclick="deleteTask(${task.id})">Delete</button>
+            </div>
+        </div>
+    `;
+        }
+
+        // ANNOUNCEMENT FUNCTIONS
+
+        function addAnnouncement() {
+            let title = document.getElementById("announcementTitle").value.trim();
+            let message = document.getElementById("announcementMessage").value.trim();
+
+            if (!title || !message) {
+                alert("Enter announcement details.");
+                return;
+            }
+
+            announcements.unshift({ title, message });
+
+            document.getElementById("announcementTitle").value = "";
+            document.getElementById("announcementMessage").value = "";
+
+            saveData();
+            renderAll();
+
+            alert("Announcement published!");
+        }
+
+        // SUBMISSION FUNCTIONS
+
+        function submitTask() {
+            let taskName = document.getElementById("submissionTask").value;
+            let link = document.getElementById("submissionLink").value.trim();
+            let comment = document.getElementById("submissionComment").value.trim();
+
+            if (!taskName || !link) {
+                alert("Please select a task and enter a submission link.");
+                return;
+            }
+
+            if (submissions.some(s => s.task === taskName)) {
+                alert("This task has already been submitted.");
+                return;
+            }
+
+            submissions.push({
+                task: taskName,
+                link: link,
+                comment: comment,
+                status: "Submitted"
+            });
+
+            let task = tasks.find(t => t.name === taskName);
+
+            if (task) task.status = "Completed";
+
+            document.getElementById("submissionLink").value = "";
+            document.getElementById("submissionComment").value = "";
+
+            saveData();
+            renderAll();
+
+            alert("Task submitted successfully!");
+        }
+
+        // PROFILE
+
+        function saveProfile() {
+            const name = document.getElementById("profileName").value.trim();
+            const email = document.getElementById("profileEmail").value.trim();
+
+            if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("Please enter a valid name and email.");
+                return;
+            }
+
+            localStorage.setItem("internName", name);
+            localStorage.setItem("internEmail", email);
+
+            document.querySelector(".user").innerText = "👤 " + name;
+
+            alert("Profile updated successfully!");
+        }
+
+        // RENDER FUNCTIONS
+
+        function renderTasks() {
+            document.getElementById("taskList").innerHTML =
+                tasks.map(taskHTML).join("");
+
+            const select = document.getElementById("submissionTask");
+            const availableTasks = tasks.filter(t =>
+                t.status !== "Completed" &&
+                !submissions.some(s => s.task === t.name)
+            );
+
+            select.innerHTML = availableTasks.length
+                ? availableTasks.map(t =>
+                    `<option value="${escapeHTML(t.name)}">${escapeHTML(t.name)}</option>`
+                ).join("")
+                : '<option value="">No tasks available</option>';
+        }
+
+        function renderDashboard() {
+            let completed = tasks.filter(t => t.status === "Completed").length;
+            let pending = tasks.filter(t => t.status !== "Completed").length;
+
+            document.getElementById("totalTasks").innerText = tasks.length;
+            document.getElementById("completedTasks").innerText = completed;
+            document.getElementById("pendingTasks").innerText = pending;
+            document.getElementById("submittedTasks").innerText = submissions.length;
+
+            document.getElementById("recentTasks").innerHTML =
+                tasks.slice(0, 3).map(taskHTML).join("");
+
+            document.getElementById("latestAnnouncement").innerHTML =
+                announcements.length
+                    ? `<div class="item">
+            <h4>${escapeHTML(announcements[0].title)}</h4>
+            <p>${escapeHTML(announcements[0].message)}</p>
+           </div>`
+                    : '<p class="empty">No announcements yet.</p>';
+
+            const upcoming = tasks
+                .filter(t => t.status !== "Completed")
+                .sort((a, b) => a.date.localeCompare(b.date))
+                .slice(0, 3);
+
+            document.getElementById("upcomingDeadlines").innerHTML =
+                upcoming.length
+                    ? upcoming.map(t => `
+            <div class="item">
+                <h4>${escapeHTML(t.name)}</h4>
+                <p>Deadline: ${escapeHTML(t.date)}</p>
+            </div>
+        `).join("")
+                    : '<p class="empty">No upcoming deadlines.</p>';
+        }
+
+        function renderDeadlines() {
+            const sorted = [...tasks].sort((a, b) => a.date.localeCompare(b.date));
+
+            document.getElementById("deadlineList").innerHTML =
+                sorted.length
+                    ? sorted.map(t => `
+            <div class="task">
+                <div>
+                    <h4>${escapeHTML(t.name)}</h4>
+                    <p>📅 ${escapeHTML(t.date)}</p>
+                </div>
+                <span class="status ${getStatusClass(t.status)}">${escapeHTML(t.status)}</span>
+            </div>
+        `).join("")
+                    : '<p class="empty">No deadlines available.</p>';
+        }
+
+        function renderAnnouncements() {
+            document.getElementById("announcementList").innerHTML =
+                announcements.length
+                    ? announcements.map(a => `
+            <div class="item">
+                <h4>📢 ${escapeHTML(a.title)}</h4>
+                <p>${escapeHTML(a.message)}</p>
+            </div>
+        `).join("")
+                    : '<p class="empty">No announcements available.</p>';
+        }
+
+        function renderSubmissions() {
+            document.getElementById("submissionList").innerHTML =
+                submissions.length
+                    ? submissions.map(s => `
+            <div class="task">
+                <div>
+                    <h4>${escapeHTML(s.task)}</h4>
+                    <p>Link: ${escapeHTML(s.link)}</p>
+                    <p>Comments: ${escapeHTML(s.comment || "No comments")}</p>
+                </div>
+                <span class="status completed">${escapeHTML(s.status)}</span>
+            </div>
+        `).join("")
+                    : '<p class="empty">No submissions yet.</p>';
+        }
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        // LOCAL STORAGE
+
+        function saveData() {
+            localStorage.setItem("internTasks", JSON.stringify(tasks));
+            localStorage.setItem("internAnnouncements", JSON.stringify(announcements));
+            localStorage.setItem("internSubmissions", JSON.stringify(submissions));
+        }
+
+        function loadData() {
+            try {
+                const savedTasks = JSON.parse(localStorage.getItem("internTasks"));
+                const savedAnnouncements = JSON.parse(localStorage.getItem("internAnnouncements"));
+                const savedSubmissions = JSON.parse(localStorage.getItem("internSubmissions"));
+
+                if (Array.isArray(savedTasks)) tasks = savedTasks;
+                if (Array.isArray(savedAnnouncements)) announcements = savedAnnouncements;
+                if (Array.isArray(savedSubmissions)) submissions = savedSubmissions;
+            } catch (error) {
+                console.error("Could not load saved data:", error);
+            }
+
+            const name = localStorage.getItem("internName");
+            const email = localStorage.getItem("internEmail");
+
+            if (name) {
+                document.getElementById("profileName").value = name;
+                document.querySelector(".user").innerText = "👤 " + name;
+            }
+
+            if (email) {
+                document.getElementById("profileEmail").value = email;
+            }
+        }
+
+        function renderAll() {
+            renderTasks();
+            renderDashboard();
+            renderDeadlines();
+            renderAnnouncements();
+            renderSubmissions();
+        }
+
+        // START APPLICATION
+
+        loadData();
+        renderAll();
+
+    </script>
+
+</body>
+
+</html>
